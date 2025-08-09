@@ -1,10 +1,25 @@
-import { Button, HStack } from "@chakra-ui/react";
+import { Grid, GridItem, Stack } from "@chakra-ui/react";
+
 function App() {
   return (
-    <HStack>
-      <Button colorPalette="blue">Click me</Button>
-      <Button>Click me</Button>
-    </HStack>
+    <Grid
+      templateAreas={{
+        base: `"nav" "main"`,
+        lg: `"nav aside" "main main"`,
+      }}
+    >
+      <GridItem area="nav" bg="coral">
+        Nav
+      </GridItem>
+      <Stack hideBelow="lg">
+        <GridItem area="aside" bg="gold">
+          Aside
+        </GridItem>
+      </Stack>
+      <GridItem area="main" bg="dodgerblue">
+        Main
+      </GridItem>
+    </Grid>
   );
 }
 
