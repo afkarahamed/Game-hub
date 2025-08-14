@@ -8,6 +8,7 @@ import {
   FaApple,
   FaLinux,
   FaAndroid,
+  FaGlobe,
 } from "react-icons/fa";
 import { MdPhoneIphone } from "react-icons/md";
 import { SiNintendo } from "react-icons/si";
@@ -29,14 +30,19 @@ const PlatformIconList = ({ platforms }: Props) => {
     nintendo: SiNintendo,
     globe: BsGlobe,
     ios: MdPhoneIphone,
+    web: FaGlobe,
   };
 
   return (
     <>
       <HStack>
-        {platforms.map((platform) => (
-          <Icon as={iconMap[platform.slug] || FaWindows} color="gray.500" />
-        ))}
+        {platforms.map((platform) => {
+          return (
+            <HStack>
+              <Icon as={iconMap[platform.slug]} color="gray.500" />
+            </HStack>
+          );
+        })}
       </HStack>
     </>
   );
