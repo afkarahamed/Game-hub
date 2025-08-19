@@ -1,22 +1,14 @@
-import { Switch } from "@chakra-ui/react";
-import { useColorMode } from "@/components/ui/color-mode";
+import { HStack, Switch, Text, useColorMode } from '@chakra-ui/react'
 
 const ColorModeSwitch = () => {
-  const { colorMode, toggleColorMode } = useColorMode();
-  const isDark = colorMode === "dark";
+  const {toggleColorMode, colorMode} = useColorMode();
 
   return (
-    <Switch.Root
-      size="lg"
-      colorPalette="green"
-      checked={isDark}
-      onCheckedChange={toggleColorMode}
-    >
-      <Switch.HiddenInput />
-      <Switch.Control />
-      <Switch.Label>{isDark ? "Dark Mode" : "Light Mode"}</Switch.Label>
-    </Switch.Root>
-  );
-};
+    <HStack>
+      <Switch colorScheme='green' isChecked={colorMode === 'dark'} onChange={toggleColorMode} />
+      <Text whiteSpace='nowrap'>Dark Mode</Text>
+    </HStack>
+  )
+}
 
-export default ColorModeSwitch;
+export default ColorModeSwitch
